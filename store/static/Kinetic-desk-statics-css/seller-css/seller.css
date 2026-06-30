@@ -1,0 +1,215 @@
+
+/* ========================================================================== 
+   9. TELA DO VENDEDOR (CADASTRO DE ITENS)
+   ========================================================================== */
+
+.seller { 
+    max-width: 1200px; 
+    margin: 0 auto; 
+    padding: 0 1.5rem; 
+}
+
+.seller-form { 
+    display: grid; 
+    gap: 1.25rem; 
+}
+
+.logo-container {
+    display: flex;
+    align-items: center; /* Alinha verticalmente */
+    color: white;
+}
+
+.logo-container span {
+    font-size: 15px;
+    font-weight: bold;
+
+}
+
+.nav-logo img {
+    height: 35px;
+    width: auto;
+    display: block;
+    transition: opacity 0.3s ease;
+}
+
+
+.seller-form .card { 
+    background: linear-gradient(180deg, #151515 0%, #101010 100%); 
+    border: 1px solid var(--color-border); 
+    border-radius: 12px; 
+    padding: 1.25rem; 
+}
+
+.seller-form .card h3 { 
+    font-size: 1.2rem; 
+    margin-bottom: .75rem; 
+}
+
+.seller-form .muted { 
+    color: var(--color-text-muted); 
+}
+
+.seller-form .grid-2 { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: .75rem; 
+}
+
+@media (max-width: 768px) { 
+    .seller-form .grid-2 { grid-template-columns: 1fr; } 
+}
+
+.seller-form .field { 
+    display: grid; 
+    gap: .35rem; 
+}
+
+.seller-form label { 
+    font-size: .9rem; 
+    color: var(--color-text-muted); 
+}
+
+.seller-form input, 
+.seller-form select, 
+.seller-form textarea { 
+    background: transparent; 
+    border: 1px solid var(--color-border); 
+    color: var(--color-text); 
+    border-radius: 8px; 
+    padding: .8rem 1rem; 
+}
+
+.seller-form textarea { 
+    width: 100%; 
+    min-height: 160px; 
+    resize: vertical; 
+}
+
+.seller-form .btn { 
+    display: inline-flex; 
+    align-items: center; 
+    justify-content: center; 
+    gap: .5rem; 
+    background: transparent; 
+    border: 1px solid var(--color-border); 
+    color: var(--color-text); 
+    padding: .6rem 1rem; 
+    border-radius: 8px; 
+    cursor: pointer; 
+    transition: border-color .2s ease, color .2s ease, background .2s ease; 
+    text-transform: uppercase; 
+    font-weight: 600; 
+    letter-spacing: .5px; 
+}
+
+.seller-form .btn:hover { 
+    border-color: var(--color-primary); 
+    color: var(--color-primary); 
+}
+
+.seller-form .btn-secondary { 
+    opacity: .9; 
+}
+
+.seller-form .btn-danger { 
+    border-color: #7a1a1a; 
+    color: #ff6b6b; 
+}
+
+.seller-form .btn-danger:hover { 
+    border-color: #ff6b6b; 
+    background: rgba(255,107,107,.06); 
+}
+
+.seller-form .list { 
+    display: grid; 
+    gap: .5rem; 
+    margin: .5rem 0; 
+}
+
+.seller-form .row { 
+    display: flex; 
+    gap: .75rem; 
+    align-items: center; 
+    justify-content: space-between; 
+    border: 1px dashed var(--color-border); 
+    border-radius: 8px; 
+    padding: .6rem .75rem; 
+}
+
+.seller-form .images-preview { 
+    display: grid; 
+    grid-template-columns: repeat(6, 1fr); 
+    gap: .5rem; 
+    margin-top: .75rem; 
+}
+
+@media (max-width: 992px) { 
+    .seller-form .images-preview { grid-template-columns: repeat(4, 1fr); } 
+}
+
+@media (max-width: 560px) { 
+    .seller-form .images-preview { grid-template-columns: repeat(3, 1fr); } 
+}
+
+.seller-form .images-preview img { 
+    width: 100%; 
+    aspect-ratio: 1 / 1; 
+    object-fit: cover; 
+    border-radius: 8px; 
+    border: 1px solid var(--color-border); 
+}
+
+.seller-form .actions { 
+    display: flex; 
+    gap: .5rem; 
+    flex-wrap: wrap; 
+    margin-top: .75rem; 
+}
+
+/* Layout de duas colunas com preview lateral */
+.seller-layout { 
+    display: grid; 
+    grid-template-columns: 1.35fr .9fr; 
+    gap: 1.25rem; 
+    align-items: start; 
+}
+
+@media (max-width: 1100px) { 
+    .seller-layout { grid-template-columns: 1fr; } 
+}
+
+.seller-preview { 
+    position: -webkit-sticky; 
+    position: sticky; 
+    top: 120px; 
+}
+
+.seller-preview .preview-card { 
+    border: 1px solid var(--color-border); 
+    border-radius: 12px; 
+    overflow: hidden; 
+    background: #0f0f0f; 
+}
+
+/* Evita que a área de imagem da prévia cresça demais ao enviar fotos grandes */
+.seller-preview .modal__media { 
+    height: auto; 
+    max-height: 420px; 
+    aspect-ratio: 1 / 1; 
+}
+.seller-preview .modal__media img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: contain; 
+}
+
+/* Ajusta alinhamento do botão nas linhas inline de imagens */
+.seller-form .inline-inputs { 
+    grid-template-columns: 1fr auto; 
+    align-items: stretch; 
+}
+.seller-form .inline-inputs .btn { 
+    height: 100%; 
+}

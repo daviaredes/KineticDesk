@@ -1,0 +1,84 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produtos - Kinetic Desk</title>
+    
+    <!-- CSS Principal e do Carrinho -->
+    <link rel="stylesheet" href="{% static 'Kinetic-desk-statics-css/home-css/main.css' %}">
+    <link rel="stylesheet" href="{% static 'Kinetic-desk-statics-css/products-css/products.css' %}">
+    <!--  <link rel="stylesheet" href="/side-cart/side-cart/side-cart.css"> CAMINHO DO SEU CSS DO CARRINHO -->
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="kinetic-bg"></div>
+
+    <header class="main-header">
+        <nav class="navbar">
+            <a  href="{% url 'home' %}"  class="nav-logo">
+                <div class="logo-container">
+                    <img src="{% static 'Kinetic-desk-statics-assets/logos/logo1.png' %}" alt="Logo">
+                    <span>inetic Desk</span>
+                </div>
+            </a>
+            
+            <div class="nav-actions account-menu">
+                <a  href="{% url 'home' %}"  class="nav-link">Home</a>
+
+                <!-- ID CORRETO PARA O CARRINHO FUNCIONAR -->
+                <a href="#" id="open-cart" class="nav-link">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="count-badge">0</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-container">
+        <!-- Banner de Título mais "Gamer" -->
+        <section class="products-hero">
+            <h1>Arsenal <span class="highlight">Kinetic</span></h1>
+            <p>Equipamentos de elite para performance máxima.</p>
+        </section>
+
+        <!-- Barra de Busca Premium -->
+        <section class="products-search-wrapper">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input id="search" type="search" placeholder="O que você está procurando?">
+            </div>
+        </section>
+    
+        <!-- Grid de Produtos -->
+        <section class="featured-products modern">
+            <div class="product-grid modern" id="grid">
+                <!-- Preenchido pelo JS -->
+            </div>
+        </section>
+    </main>
+
+    <div id="modal-placeholder"></div>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 Kinetic Desk. Performance sem limites.</p>
+    </footer>
+
+    <!-- SCRIPTS - ORDEM IMPORTANTE -->
+    <script src="{% static 'Kinetic-desk-statics-js/products-js/products-listing.js' %}"></script>
+
+    <script src="{% static 'Kinetic-desk-statics-js/side-car-js/side-car.js' %}"></script> 
+
+    <script src="{% static 'Kinetic-desk-statics-js/quick-view-js/quick-view.js' %}"></script>
+    
+    <script src="{% static 'Kinetic-desk-statics-js/fundo/fundo.js' %}"></script>
+
+    <script src="{% static 'Kinetic-desk-statics-js/placeholder-js/load-modal.js' %}"></script>
+
+</body>
+</html>

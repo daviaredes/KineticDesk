@@ -1,0 +1,91 @@
+<div class="modal"
+     id="quick-view"
+     aria-hidden="true"
+     role="dialog"
+     aria-modal="true">
+
+    <div class="modal__backdrop" data-close></div>
+
+    <div class="modal__dialog">
+
+        <button class="modal__close"
+                aria-label="Fechar"
+                data-close>
+            &times;
+        </button>
+
+        <div class="modal__grid">
+
+            <div class="modal__media">
+                <img id="qv-image" alt="Produto">
+            </div>
+
+            <div class="modal__content">
+
+                <h3 id="qv-title"></h3>
+
+                <p class="qv-subtitle"
+                   id="qv-subtitle">
+                </p>
+
+                <div class="qv-price"
+                     id="qv-price">
+                </div>
+
+                <div class="qv-configs"
+                     id="qv-configs">
+                </div>
+
+                <form class="qv-actions">
+
+                    <div class="quantity-selector-fm">
+
+                        <button type="button"
+                                class="quantity-btn"
+                                data-qty="-1">
+                            -
+                        </button>
+
+                        <input id="qv-qty"
+                               type="number"
+                               value="1"
+                               min="1"
+                               readonly>
+
+                        <button type="button"
+                                class="quantity-btn"
+                                data-qty="1">
+                            +
+                        </button>
+
+                    </div>
+
+                    <button class="btn-buy-fm"
+                            id="qv-add"
+                            type="button">
+                        Adicionar ao Carrinho
+                    </button>
+
+                </form>
+
+                <div class="qv-accordion"
+                     id="qv-accordion">
+                </div>
+
+                <div class="qv-related">
+
+                    <h4>Itens Relacionados</h4>
+
+                    <div class="qv-related__grid"
+                         id="qv-related">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

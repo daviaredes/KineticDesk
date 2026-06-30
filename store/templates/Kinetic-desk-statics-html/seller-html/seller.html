@@ -1,0 +1,185 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Itens - Kinetic Desk</title>
+
+    <link rel="stylesheet" href="{% static 'Kinetic-desk-statics-css/home-css/main.css' %}">
+
+    <link rel="stylesheet" href="{% static 'Kinetic-desk-statics-css/seller-css/seller.css' %}">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style></style>
+    <meta name="robots" content="noindex">
+</head>
+<body>
+
+    <div id="kinetic-bg"></div>
+    <header class="main-header">
+        <nav class="navbar">
+             <a class="nav-logo" href="{% url 'home' %}">
+                <div class="logo-container">
+                    <img src="{% static 'Kinetic-desk-statics-assets/logos/logo1.png' %}" alt="Logo KineticDesk">
+                    <span>inetic Desk</span>
+                </div>
+            </a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="{% url 'url_produtos' %}" class="nav-link">Produtos</a></li>
+                <li class="nav-item"><a href="#" class="nav-link">Categorias</a></li>
+            </ul>
+            <div class="nav-actions account-menu">
+                <div class="account-trigger">
+                    <a href="#" class="nav-link">Conta</a>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="account-dropdown" aria-hidden="true">
+                    <a href="{% url 'url_login' %}">Entrar</a>
+                    <a href="{% url 'url_signup' %}">Criar conta</a>
+                </div>
+                <a href="#" class="nav-cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-container">
+        <section class="section-head center">
+            <h2>Cadastrar Item para Venda</h2>
+            <p>Adicione informações, fotos, configurações e especificações.</p>
+        </section>
+
+        <section class="seller seller-layout">
+            <form id="seller-form" class="seller-form" onsubmit="event.preventDefault()">
+                <div class="card">
+                    <h3>Informações Básicas</h3>
+                    <div class="field">
+                        <label for="title">Nome do produto</label>
+                        <input id="title" type="text" placeholder="Ex.: Teclado Mecânico Keychron K2" required>
+                    </div>
+                    <div class="field">
+                        <label for="subtitle">Subtítulo (opcional)</label>
+                        <input id="subtitle" type="text" placeholder="Ex.: Hot-swap • RGB • BT/USB-C">
+                    </div>
+                    <div class="grid-2">
+                        <div class="field">
+                            <label for="price">Preço (BRL)</label>
+                            <input id="price" type="number" step="0.01" min="0" placeholder="Ex.: 649.90" required>
+                        </div>
+                        <div class="field">
+                            <label for="category">Categoria</label>
+                            <select id="category" required>
+                                <option value="">Selecione</option>
+                                <option value="teclado">Teclado</option>
+                                <option value="mouse">Mouse</option>
+                                <option value="headset">Headset</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Fotos do Produto</h3>
+                    <p class="muted">Adicione 1 ou mais URLs de imagem. A primeira será a principal.</p>
+                    <div id="images-list" class="list"></div>
+                    <div class="inline-inputs">
+                        <input id="image-url" type="url" placeholder="https://..." />
+                        <button type="button" class="btn" id="add-image">Adicionar</button>
+                    </div>
+                    <div class="inline-inputs" style="margin-top:.5rem;">
+                        <input id="image-file" type="file" accept="image/*" multiple />
+                        <button type="button" class="btn" id="add-image-file">Enviar</button>
+                    </div>
+                    
+                    <div id="images-preview" class="images-preview"></div>
+                </div>
+
+                <div class="card">
+                    <h3>Configurações (variantes)</h3>
+                    <p class="muted">Ex.: Switch: Gateron Red, Gateron Brown, ...</p>
+                    <div id="configs"></div>
+                    <div class="grid-2">
+                        <input id="config-name" type="text" placeholder="Nome do grupo (ex.: Switch)">
+                        <input id="config-options" type="text" placeholder="Opções separadas por vírgula">
+                    </div>
+                    <button type="button" class="btn" id="add-config">Adicionar configuração</button>
+                </div>
+
+                <div class="card">
+                    <h3>Especificações / Detalhes</h3>
+                    <div id="details"></div>
+                    <div class="grid-2">
+                        <input id="detail-title" type="text" placeholder="Título (ex.: Conectividade)">
+                        <input id="detail-content" type="text" placeholder="Conteúdo (ex.: Bluetooth 5.1 e USB‑C)">
+                    </div>
+                    <button type="button" class="btn" id="add-detail">Adicionar detalhe</button>
+                </div>
+
+                <div class="card">
+                    <h3>Relacionados (opcional)</h3>
+                    <p class="muted">Informe IDs separados por vírgula. Ex.: k2,mx3s</p>
+                    <input id="related" type="text" placeholder="IDs relacionados">
+                </div>
+
+                <div class="card">
+                    <h3>Resultado</h3>
+                    <p class="muted">Objeto compatível com a estrutura utilizada em Produtos.</p>
+                    <textarea id="output" rows="6" readonly></textarea>
+                    <div class="actions">
+                        <button type="button" class="btn" id="copy-json">Copiar JSON</button>
+                        <button type="button" class="btn" id="save-local">Salvar no navegador</button>
+                        <button type="reset" class="btn btn-secondary" id="clear">Limpar</button>
+                    </div>
+                </div>
+            </form>
+
+            <aside class="seller-preview">
+                <div class="preview-card">
+                    <div class="modal__grid" style="grid-template-columns: 1fr; padding: 0; gap: 0;">
+                        <div class="modal__media" style="border-radius: 12px 12px 0 0;">
+                            <img id="pv-image" alt="Pré-visualização">
+                        </div>
+                        <div class="modal__content" style="padding: 1rem 1rem 1.25rem 1rem;">
+                            <h3 id="pv-title"></h3>
+                            <p class="qv-subtitle" id="pv-subtitle"></p>
+                            <div class="qv-price" id="pv-price"></div>
+                            <div class="qv-configs" id="pv-configs"></div>
+                            <div class="qv-accordion" id="pv-accordion"></div>
+                            <div class="qv-related">
+                                <h4>Itens Relacionados</h4>
+                                <div class="qv-related__grid" id="pv-related"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <!-- ======================= -->
+    <!--         FOOTER          -->
+    <!-- ======================= -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Kinetic Desk. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- ======================= -->
+    <!--         SCRIPTS         -->
+    <!-- ======================= -->
+    <script src="{% static 'Kinetic-desk-statics-js/home-js/account-menu.js' %}"></script>
+
+    <script src="{% static 'Kinetic-desk-statics-js/seller-js/seller-form.js' %}"></script>
+
+    <script src="{% static 'Kinetic-desk-statics-js/fundo-js/fundo.js' %}"></script>
+    
+</body>
+</html>

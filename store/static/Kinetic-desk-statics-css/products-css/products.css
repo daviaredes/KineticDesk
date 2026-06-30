@@ -1,0 +1,82 @@
+/* --- Hero da Página de Produtos --- */
+.products-hero {
+    text-align: center;
+    padding: 60px 20px 20px;
+}
+
+.products-hero h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    margin-bottom: 10px;
+}
+
+.products-hero .highlight {
+    color: var(--color-primary, #007bff);
+    text-shadow: 0 0 20px rgba(0, 123, 255, 0.4);
+}
+
+/* --- Barra de Busca Reestilizada --- */
+.products-search-wrapper {
+    max-width: 800px;
+    margin: 0 auto 50px;
+    padding: 0 20px;
+}
+
+.search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 100px;
+    padding: 5px 25px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.search-box i {
+    color: #555;
+    font-size: 1.2rem;
+}
+
+#search {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: #fff;
+    padding: 15px;
+    font-size: 1.1rem;
+    outline: none;
+}
+
+.search-box:focus-within {
+    border-color: var(--color-primary, #007bff);
+    background: rgba(0, 123, 255, 0.05);
+    box-shadow: 0 0 30px rgba(0, 123, 255, 0.1);
+}
+
+/* --- Grid Ajustes --- */
+.product-grid.modern {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    padding-bottom: 100px;
+}
+
+/* --- Badge de Ativo no Menu --- */
+.nav-link.active {
+    color: var(--color-primary, #007bff) !important;
+    position: relative;
+}
+
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--color-primary, #007bff);
+}

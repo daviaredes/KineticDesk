@@ -1,0 +1,66 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar - Kinetic Desk</title>
+    <link rel="stylesheet" href="{% static 'Kinetic-desk-statics-css/home-css/main.css' %}">
+    <link rel="stylesheet" href="{% static 'Kinetic-desk-statics-css/auth-css/auth.css' %}">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="kinetic-bg"></div>
+    <header class="main-header">
+        <nav class="navbar">
+            <a href="{% url 'home' %}" class="nav-logo">
+                <div  class="logo-container">
+                    <img src="{% static 'Kinetic-desk-statics-assets/logos/logo1.png' %}" alt="Logo KineticDesk">
+                    <span>inetic Desk</span>
+                </div>
+            </a>
+            <div class="nav-actions">
+                <a href="{% url 'url_signup' %}" class="nav-link">Criar conta</a>
+                <a href="{% url 'url_login' %}"class="nav-cart"><i class="fas fa-user"></i></a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-container auth-container">
+        <section class="auth-card">
+            <h1>Entrar</h1>
+            <p class="auth-sub">Bem-vindo de volta</p>
+            <form class="auth-form" onsubmit="event.preventDefault()">
+                <label for="email">E-mail</label>
+                <input id="email" type="email" placeholder="seu@email.com" required>
+
+                <label for="password">Senha</label>
+                <input id="password" type="password" placeholder="••••••••" required>
+
+                <div class="auth-actions">
+                    <label class="remember"><input type="checkbox"> Lembrar de mim</label>
+                    <a href="#" class="link-muted">Esqueci minha senha</a>
+                </div>
+                <button class="btn-primary auth-submit" type="submit">Entrar</button>
+            </form>
+            <p class="auth-footer">Não tem conta? <a href="{% url 'url_signup' %}">Crie uma</a></p>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <p>&copy; 2026 Kinetic Desk. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+    
+    <script src="{% static 'Kinetic-desk-statics-js/fundo-js/fundo.js' %}"></script>
+
+</body>
+</html>
+

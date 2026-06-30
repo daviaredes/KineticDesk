@@ -1,0 +1,207 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kinetic Desk - Layout Preview</title>
+    <link rel="stylesheet" href="{% static 'Kinetic-desk-statics-css/home-css/main.css' %}">
+
+    <!-- <link rel="stylesheet" href="/side-cart/side-cart/side-cart.css">  Adicione esta linha -->
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+<div id="kinetic-bg"></div>
+
+    <!-- ======================= -->
+    <!--     MENU NAVEGAÇÃO      -->
+    <!-- ======================= -->
+    <header class="main-header">
+        <nav class="navbar">
+            <a class="nav-logo">
+                <div class="logo-container">
+                    <img src="{% static 'Kinetic-desk-statics-assets/logos/logo1.png' %}" alt="Logo KineticDesk">
+                    <span>inetic Desk</span>
+                </div>
+            </a>
+
+ 
+            <div class="nav-actions account-menu">
+                <div class="account-trigger">
+                    <a href="#" class="nav-link">Conta</a>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="account-dropdown" aria-hidden="true">
+                    <a href="{% url 'url_login' %}">Entrar</a>
+                    <a href="{% url 'url_signup' %}">Criar conta</a>
+                    <a href="{% url 'url_venda' %}">Vender</a>
+                </div>
+                <!-- Procure o seu ícone de carrinho no header e deixe assim -->
+                <a href="#" id="open-cart" class="nav-link">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="count-badge">0</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- INÍCIO DO CONTEÚDO PRINCIPAL -->
+    <main class="main-container">
+
+        <!-- HERO DESTACADO -->
+        <section class="hero-modern">
+            <div class="hero-modern__content">
+                <h1>Precisão. Conforto. Performance.</h1>
+                <p>Teclados, mouses e headsets projetados para jogos e produtividade.</p>
+                
+                 <div class="search-container">
+                    <input type="text" id="main-search" placeholder="O que você está procurando hoje?">
+                    <button id="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- LANÇAMENTOS -->
+        <section id="lancamentos" class="featured-products modern">
+            <div class="section-head center">
+                <h2>Lançamentos</h2>
+                <p>Novidades selecionadas para elevar seu setup</p>
+            </div>
+            <div class="product-grid modern">
+                <div class="product-card modern" data-product-id="k2">
+                    <a href="#" class="product-card__media js-quick-view" data-product-id="k2">
+                        <img src="https://m.media-amazon.com/images/I/71c5-g2x-bL._AC_SL1500_.jpg" alt="Teclado Mecânico Keychron K2">
+                    </a>
+                    <div class="product-card__content">
+                        <a href="#" class="js-quick-view" data-product-id="k2"><h3 class="product-name">Teclado Mecânico Keychron K2</h3></a>
+                        <p class="product-price">R$ 649,90</p>
+                        <button class="btn-ghost js-quick-view" data-product-id="k2">Ver detalhes</button>
+                    </div>
+                </div>
+                <div class="product-card modern" data-product-id="mx3s">
+                    <a href="#" class="product-card__media js-quick-view" data-product-id="mx3s">
+                        <img src="https://resource.logitech.com/w_800,c_lpad,ar_1:1,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/mice/mx-master-3s/gallery/mx-master-3s-mouse-top-view-graphite.png?v=1" alt="Mouse Logitech MX Master 3S">
+                    </a>
+                    <div class="product-card__content">
+                        <a href="#" class="js-quick-view" data-product-id="mx3s"><h3 class="product-name">Mouse Logitech MX Master 3S</h3></a>
+                        <p class="product-price">R$ 529,00</p>
+                        <button class="btn-ghost js-quick-view" data-product-id="mx3s">Ver detalhes</button>
+                    </div>
+                </div>
+                <div class="product-card modern" data-product-id="immx">
+                    <a href="#" class="product-card__media js-quick-view" data-product-id="immx">
+                        <img src="https://images.unsplash.com/photo-1599669454699-248893623440?q=80&w=1200&auto=format&fit=crop" alt="Headset Gamer">
+                    </a>
+                    <div class="product-card__content">
+                        <a href="#" class="js-quick-view" data-product-id="immx"><h3 class="product-name">Headset Immersion X</h3></a>
+                        <p class="product-price">R$ 799,00</p>
+                        <button class="btn-ghost js-quick-view" data-product-id="immx">Ver detalhes</button>
+                    </div>
+                </div>
+                <div class="product-card modern" data-product-id="k2">
+                    <a href="#" class="product-card__media js-quick-view" data-product-id="k2">
+                        <img src="https://m.media-amazon.com/images/I/71c5-g2x-bL._AC_SL1500_.jpg" alt="Teclado Mecânico Keychron K2">
+                    </a>
+                    <div class="product-card__content">
+                        <a href="#" class="js-quick-view" data-product-id="k2"><h3 class="product-name">Teclado Mecânico Keychron K2</h3></a>
+                        <p class="product-price">R$ 649,90</p>
+                        <button class="btn-ghost js-quick-view" data-product-id="k2">Ver detalhes</button>
+                    </div>
+                </div>
+                <div class="product-card modern" data-product-id="mx3s">
+                    <a href="#" class="product-card__media js-quick-view" data-product-id="mx3s">
+                        <img src="https://resource.logitech.com/w_800,c_lpad,ar_1:1,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/mice/mx-master-3s/gallery/mx-master-3s-mouse-top-view-graphite.png?v=1" alt="Mouse Logitech MX Master 3S">
+                    </a>
+                    <div class="product-card__content">
+                        <a href="#" class="js-quick-view" data-product-id="mx3s"><h3 class="product-name">Mouse Logitech MX Master 3S</h3></a>
+                        <p class="product-price">R$ 529,00</p>
+                        <button class="btn-ghost js-quick-view" data-product-id="mx3s">Ver detalhes</button>
+                    </div>
+                </div>
+                <div class="product-card modern" data-product-id="immx">
+                    <a href="#" class="product-card__media js-quick-view" data-product-id="immx">
+                        <img src="https://images.unsplash.com/photo-1599669454699-248893623440?q=80&w=1200&auto=format&fit=crop" alt="Headset Gamer">
+                    </a>
+                    <div class="product-card__content">
+                        <a href="#" class="js-quick-view" data-product-id="immx"><h3 class="product-name">Headset Immersion X</h3></a>
+                        <p class="product-price">R$ 799,00</p>
+                        <button class="btn-ghost js-quick-view" data-product-id="immx">Ver detalhes</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BANNER PROMOCIONAL -->
+        <section class="promo-banner">
+            <div class="promo-banner__content">
+                <h3>Equipamentos de Próxima Geração</h3>
+                <p>Explore nossa linha completa de periféricos mecânicos.</p>
+                <!-- LINK PARA A PÁGINA DE PRODUTOS -->
+                <a href="{% url 'url_produtos' %}" class="btn-primary">Ver Todos os Produtos</a>
+            </div>
+        </section>
+
+        <!-- NEWSLETTER -->
+        <section class="newsletter">
+            <div class="newsletter__box">
+                <h3>Receba novidades e ofertas</h3>
+                <p>Assine e fique por dentro de lançamentos e promoções.</p>
+                <form class="newsletter__form" onsubmit="event.preventDefault()">
+                    <input type="email" placeholder="Seu e-mail" aria-label="Seu e-mail">
+                    <button type="submit" class="btn-primary">Assinar</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+    
+    
+   
+    
+    <!-- FIM DO CONTEÚDO PRINCIPAL -->
+
+
+    <!-- ======================= -->
+    <!--        RODAPÉ           -->
+    <!-- ======================= -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <p>&copy; 2026 Kinetic Desk. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+ 
+    <!-- ======================= -->
+    <!--     MODAL PLACEHOLDER   -->
+    <!-- ======================= -->
+    <!-- Container onde o modal Quick View será carregado dinamicamente -->
+    <div id="modal-placeholder">
+        {% include 'Kinetic-desk-statics-html/placeholder-html/modal-placeholder.html' %}
+    </div>
+    
+    {% include 'Kinetic-desk-statics-html/placeholder-html/modal-placeholder.html' %}
+
+    <!-- ======================= -->
+    <!--         SCRIPTS         -->
+    <!-- ======================= -->
+    <!-- Carrega o HTML do modal de forma assíncrona -->
+    <script src="{% static 'Kinetic-desk-statics-js/placeholder-js/load-modal.js' %}"></script>
+    
+    <script src="{% static 'Kinetic-desk-statics-js/home-js/account-menu.js' %}"></script>
+   
+    <script src="{% static 'Kinetic-desk-statics-js/quick-view-js/quick-view.js' %}"></script>
+
+    <script src="{% static 'Kinetic-desk-statics-js/fundo-js/fundo.js' %}"></script>
+
+    <script src="{% static 'Kinetic-desk-statics-js/side-car-js/side-car.js' %}"></script> 
+    
+
+</body>
+</html>

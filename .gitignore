@@ -1,0 +1,16 @@
+# Ambientes Virtuais
+venv/
+*.env
+
+# Arquivos do Python
+__pycache__/
+*.pyc
+
+# Banco de dados (para desenvolvimento)
+db.sqlite3
+
+# Arquivos de Mídia (uploads dos usuários)
+media/
+
+# Arquivos Estáticos coletados
+staticfiles/
